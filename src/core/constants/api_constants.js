@@ -1,0 +1,34 @@
+'use strict';
+
+const apiConstants = {
+  status: { ok: 200, created: 201, notFound: 404, serverError: 500 },
+
+  success: {
+    created: 'Resource created successfully',
+    updated: 'Updated successfully',
+    deleted: 'Deleted successfully',
+    fetched: 'Resource fetched successfully',
+  },
+
+  error: {
+    notFound: 'Not found',
+    serverError: 'Internal server error',
+    validationError: 'Validation error',
+    unauthorized: 'Unauthorized',
+    forbidden: 'Forbidden',
+  },
+
+  response: { success: true, failure: false },
+
+  basePaths: {
+    companies: '/api/companies',
+    stores: '/api/stores',
+    users: '/api/users',
+  },
+
+  routes: { root: '/', byId: '/:id' },
+
+  methods: { post: 'POST', get: 'GET', put: 'PUT', delete: 'DELETE' },
+};
+
+module.exports = apiConstants;

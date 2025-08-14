@@ -1,0 +1,85 @@
+'use strict';
+
+const companyService = require('../../core/companies/company.service');
+const apiConstants = require('../../core/constants/api_constants');
+
+exports.create = async (req, res) => {
+  try {
+    const company = await companyService.create(req.body);
+    res.status(apiConstants.status.created).json({
+      success: apiConstants.response.success,
+      data: company,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getAll = async (req, res) => {
+  try {
+    const companies = await companyService.getAll();
+    res.json({
+      success: apiConstants.response.success,
+      data: companies,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getById = async (req, res) => {
+  try {
+    const company = await companyService.getById(req.params.id);
+    if (!company) {
+      return res.status(apiConstants.status.notFound).json({
+        success: apiConstants.response.failure,
+        message: apiConstants.error.notFound,
+      });
+    }
+    res.json({
+      success: apiConstants.response.success,
+      data: company,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.update = async (req, res) => {
+  try {
+    await companyService.update(req.params.id, req.body);
+    res.json({
+      success: apiConstants.response.success,
+      message: apiConstants.success.updated,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.remove = async (req, res) => {
+  try {
+    await companyService.remove(req.params.id);
+    res.json({
+      success: apiConstants.response.success,
+      message: apiConstants.success.deleted,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
