@@ -119,7 +119,7 @@ function checkHardcodedStrings() {
 // 5. Check Node.js architecture compliance
 function checkArchitecture() {
   const srcDir = './src';
-  const requiredDirs = ['api', 'core', 'db', 'utils'];
+  const requiredDirs = ['api', 'core', 'lib', 'utils'];
   const missingDirs = [];
   
   requiredDirs.forEach(dir => {
