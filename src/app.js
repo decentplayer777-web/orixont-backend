@@ -4,6 +4,8 @@ const express = require('express');
 const app = express();
 const apiConstants = require('./core/constants/api_constants');
 
+app.use(express.json());
+
 const companyRoutes = require('./api/routes/company.routes');
 const storeRoutes = require('./api/routes/store.routes');
 const userRoutes = require('./api/routes/user.routes');

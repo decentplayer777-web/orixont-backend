@@ -1,20 +1,33 @@
-const storeRepo = require('../../db/repositories/store.repo');
+const prisma = require('../../lib/prisma');
 
 const storeService = {
   async create(data) {
-    return storeRepo.create(data);
+    return prisma.store.create({
+      data,
+    });
   },
+
   async getAll() {
-    return storeRepo.findAll();
+    return prisma.store.findMany();
   },
+
   async getById(id) {
-    return storeRepo.findById(id);
+    return prisma.store.findUnique({
+      where: { id },
+    });
   },
+
   async update(id, data) {
-    return storeRepo.update(id, data);
+    return prisma.store.update({
+      where: { id },
+      data,
+    });
   },
+
   async remove(id) {
-    return storeRepo.delete(id);
+    return prisma.store.delete({
+      where: { id },
+    });
   },
 };
 

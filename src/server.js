@@ -1,18 +1,25 @@
-'use strict';
-
 const app = require('./app');
 const port = process.env.PORT || 3000;
-const { sequelize } = require('./db/models');
+const prisma = require('./lib/prisma');
 const logger = require('./utils/logger');
 
-sequelize
-  .sync({ alter: true })
-  .then(() => {
-    logger.info('✅ Database synced');
+async function startServer() {
+  try {
+    await prisma.$connect();
+    logger.info('✅ Database connected successfully');
+
     app.listen(port, () => {
       logger.info(`Server running on port ${port}`);
     });
-  })
-  .catch(err => {
-    logger.error('❌ Failed to sync database:', err);
-  });
+  } catch (error) {
+    logger.error('❌ Failed to start server:', error);
+    process.exit(1);
+  }
+}
+
+startServer();
+
+process.on('SIGINT', async () => {
+  await prisma.$disconnect();
+  process.exit(0);
+});

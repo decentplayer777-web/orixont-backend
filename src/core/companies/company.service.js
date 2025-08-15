@@ -1,20 +1,33 @@
-const companyRepo = require('../../db/repositories/company.repo');
+const prisma = require('../../lib/prisma');
 
 const companyService = {
   async create(data) {
-    return companyRepo.create(data);
+    return prisma.company.create({
+      data,
+    });
   },
+
   async getAll() {
-    return companyRepo.findAll();
+    return prisma.company.findMany();
   },
+
   async getById(id) {
-    return companyRepo.findById(id);
+    return prisma.company.findUnique({
+      where: { id },
+    });
   },
+
   async update(id, data) {
-    return companyRepo.update(id, data);
+    return prisma.company.update({
+      where: { id },
+      data,
+    });
   },
+
   async remove(id) {
-    return companyRepo.delete(id);
+    return prisma.company.delete({
+      where: { id },
+    });
   },
 };
 

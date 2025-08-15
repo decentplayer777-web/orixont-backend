@@ -8,13 +8,17 @@
     "format": "prettier --write src/**/*.js",
     "check-format": "prettier --check src/**/*.js",
     "pre-commit": "node scripts/pre-commit.js",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "db:push": "prisma db push"
   },
   "lint-staged": {
-  "src/**/*.js": [
-    "eslint --fix",
-    "prettier --write"
-  ]
+    "src/**/*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ]
   },
   "repository": {
     "type": "git",
@@ -29,6 +33,7 @@
   "homepage": "https://github.com/teamtechackers/orixont-backend#readme",
   "description": "",
   "dependencies": {
+    "@prisma/client": "^6.14.0",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
     "pg": "^8.16.3",
@@ -44,6 +49,7 @@
     "globals": "^16.3.0",
     "husky": "^8.0.3",
     "lint-staged": "^16.1.5",
-    "prettier": "^3.6.2"
+    "prettier": "^3.6.2",
+    "prisma": "^6.14.0"
   }
 }

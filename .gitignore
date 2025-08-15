@@ -70,3 +70,5 @@ yarn.lock
 # .nuxt/
 # out/
 # public/
+
+/src/generated/prisma
