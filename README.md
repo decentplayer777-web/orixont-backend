@@ -14,10 +14,8 @@ src/
 │ ├── stores/ # Store business logic
 │ ├── users/ # User business logic
 │ └── constants/ # Application constants
-├── db/
-│ ├── models/ # Sequelize models
-│ ├── repositories/ # Data access layer
-│ └── migrations/ # Database migrations
+├── lib/
+│ └── prisma.js/ # Prisma Client
 ├── utils/ # Utility functions
 └── tests/ # Test files
 
