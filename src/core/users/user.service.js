@@ -1,14 +1,36 @@
 const prisma = require('../../lib/prisma');
+const bcrypt = require('bcryptjs');
 
 const userService = {
   async create(data) {
+    const hashedPassword = await bcrypt.hash(data.password, 12);
+
+    if (!data.companyId) {
+      throw new Error('companyId is required');
+    }
+
+    const company = await prisma.company.findUnique({
+      where: { id: data.companyId },
+    });
+
+    if (!company) {
+      throw new Error('Company not found');
+    }
+
     return prisma.user.create({
-      data,
+      data: {
+        ...data,
+        password: hashedPassword,
+      },
     });
   },
 
   async getAll() {
-    return prisma.user.findMany();
+    return prisma.user.findMany({
+      include: {
+        company: true,
+      },
+    });
   },
 
   async getById(id) {
@@ -18,6 +40,20 @@ const userService = {
   },
 
   async update(id, data) {
+    if (data.password) {
+      data.password = await bcrypt.hash(data.password, 12);
+    }
+
+    if (data.companyId) {
+      const company = await prisma.company.findUnique({
+        where: { id: data.companyId },
+      });
+
+      if (!company) {
+        throw new Error('Company not found');
+      }
+    }
+
     return prisma.user.update({
       where: { id },
       data,
@@ -27,6 +63,15 @@ const userService = {
   async remove(id) {
     return prisma.user.delete({
       where: { id },
+    });
+  },
+
+  async getByCompany(companyId) {
+    return prisma.user.findMany({
+      where: { companyId },
+      include: {
+        company: true,
+      },
     });
   },
 };

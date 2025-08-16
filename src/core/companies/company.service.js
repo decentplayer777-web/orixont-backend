@@ -8,12 +8,21 @@ const companyService = {
   },
 
   async getAll() {
-    return prisma.company.findMany();
+    return prisma.company.findMany({
+      include: {
+        stores: true,
+        users: true,
+      },
+    });
   },
 
   async getById(id) {
     return prisma.company.findUnique({
       where: { id },
+      include: {
+        stores: true,
+        users: true,
+      },
     });
   },
 
@@ -25,8 +34,18 @@ const companyService = {
   },
 
   async remove(id) {
-    return prisma.company.delete({
-      where: { id },
+    return prisma.$transaction(async tx => {
+      await tx.store.deleteMany({
+        where: { companyId: id },
+      });
+
+      await tx.user.deleteMany({
+        where: { companyId: id },
+      });
+
+      return tx.company.delete({
+        where: { id },
+      });
     });
   },
 };

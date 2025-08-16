@@ -2,6 +2,8 @@
 
 const companyService = require('../../core/companies/company.service');
 const apiConstants = require('../../core/constants/api_constants');
+const storeService = require('../../core/stores/store.service');
+const userService = require('../../core/users/user.service');
 
 exports.create = async (req, res) => {
   try {
@@ -75,6 +77,36 @@ exports.remove = async (req, res) => {
     res.json({
       success: apiConstants.response.success,
       message: apiConstants.success.deleted,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getStores = async (req, res) => {
+  try {
+    const stores = await storeService.getByCompany(req.params.id);
+    res.json({
+      success: apiConstants.response.success,
+      data: stores,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getUsers = async (req, res) => {
+  try {
+    const users = await userService.getByCompany(req.params.id);
+    res.json({
+      success: apiConstants.response.success,
+      data: users,
     });
   } catch (error) {
     res.status(apiConstants.status.serverError).json({

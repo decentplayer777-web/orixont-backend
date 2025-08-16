@@ -83,3 +83,18 @@ exports.remove = async (req, res) => {
     });
   }
 };
+
+exports.getByCompany = async (req, res) => {
+  try {
+    const users = await userService.getByCompany(req.params.companyId);
+    res.json({
+      success: apiConstants.response.success,
+      data: users,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};

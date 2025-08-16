@@ -1,7 +1,12 @@
 'use strict';
 
 const apiConstants = {
-  status: { ok: 200, created: 201, notFound: 404, serverError: 500 },
+  status: {
+    ok: 200,
+    created: 201,
+    notFound: 404,
+    serverError: 500,
+  },
 
   success: {
     created: 'Resource created successfully',
@@ -26,7 +31,13 @@ const apiConstants = {
     users: '/api/users',
   },
 
-  routes: { root: '/', byId: '/:id' },
+  routes: {
+    root: '/',
+    byId: '/:id',
+    byCompany: '/company/:companyId',
+    stores: '/:id/stores',
+    users: '/:id/users',
+  },
 
   methods: { post: 'POST', get: 'GET', put: 'PUT', delete: 'DELETE' },
 };
