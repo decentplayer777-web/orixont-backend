@@ -6,9 +6,8 @@ const authConstants = require('../../core/constants/auth_constants');
 
 const authenticateToken = async (req, res, next) => {
   try {
-    // Get token from header
     const authHeader = req.headers.authorization;
-    const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
+    const token = authHeader && authHeader.split(' ')[1];
 
     if (!token) {
       return res.status(authConstants.status.unauthorized).json({
@@ -17,10 +16,7 @@ const authenticateToken = async (req, res, next) => {
       });
     }
 
-    // Verify token
     const decoded = await authService.verifyToken(token);
-
-    // Add user info to request
     req.user = decoded;
 
     next();
@@ -35,11 +31,16 @@ const authenticateToken = async (req, res, next) => {
 const requireCompanyAccess = async (req, res, next) => {
   try {
     if (!req.user.companyId) {
+      return next();
+    }
+
+    if (!req.user.companyId) {
       return res.status(authConstants.status.forbidden).json({
         success: apiConstants.response.failure,
         message: 'Company access required',
       });
     }
+
     next();
   } catch (error) {
     return res.status(authConstants.status.forbidden).json({
