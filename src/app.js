@@ -16,5 +16,8 @@ app.use(authConstants.routes.root, authRoutes);
 app.use(apiConstants.basePaths.companies, companyRoutes);
 app.use(apiConstants.basePaths.stores, storeRoutes);
 app.use(apiConstants.basePaths.users, userRoutes);
+app.get(apiConstants.basePaths.health, (req, res) =>
+  res.status(apiConstants.status.ok).send(apiConstants.success.ok)
+);
 
 module.exports = app;

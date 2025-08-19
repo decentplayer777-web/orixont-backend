@@ -13,6 +13,7 @@ const apiConstants = {
     updated: 'Updated successfully',
     deleted: 'Deleted successfully',
     fetched: 'Resource fetched successfully',
+    ok: 'OK',
   },
 
   error: {
@@ -29,6 +30,7 @@ const apiConstants = {
     companies: '/api/companies',
     stores: '/api/stores',
     users: '/api/users',
+    health: '/health',
   },
 
   routes: {

@@ -12,8 +12,11 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
-    "db:push": "prisma db push"
+    "db:push": "prisma db push",
+    "start": "node src/server.js",
+    "postinstall": "prisma generate"
   },
+  "engines": { "node": ">=22.x" },
   "lint-staged": {
     "src/**/*.js": [
       "eslint --fix",
