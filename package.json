@@ -8,7 +8,6 @@
     "format": "prettier --write src/**/*.js",
     "check-format": "prettier --check src/**/*.js",
     "pre-commit": "node scripts/pre-commit.js",
-    "prepare": "husky install",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
