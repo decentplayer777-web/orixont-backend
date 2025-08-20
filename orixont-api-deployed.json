@@ -1,0 +1,537 @@
+{
+  "info": {
+    "name": "Orixont Backend API - Deployed",
+    "description": "Complete API collection for Orixont Backend deployed on AWS Elastic Beanstalk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "string",
+      "description": "JWT token received after login"
+    },
+    {
+      "key": "company_id",
+      "value": "",
+      "type": "string",
+      "description": "Company ID for creating stores and users"
+    },
+    {
+      "key": "store_id",
+      "value": "",
+      "type": "string",
+      "description": "Store ID for store operations"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string",
+      "description": "User ID for user operations"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/health",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@orixont.com\",\n  \"password\": \"Admin@123456\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "companies"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Company\",\n  \"email\": \"company@example.com\",\n  \"location\": \"New York, USA\",\n  \"phoneNumber\": \"+1-555-0123\",\n  \"address\": \"123 Business Street, NY 10001\",\n  \"bio\": \"A leading technology company specializing in innovative solutions\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "companies"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Company Name\",\n  \"email\": \"updated@company.com\",\n  \"location\": \"Los Angeles, USA\",\n  \"phoneNumber\": \"+1-555-0456\",\n  \"address\": \"456 Corporate Avenue, LA 90210\",\n  \"bio\": \"Updated company bio with new information\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "stores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Store\",\n  \"email\": \"store@example.com\",\n  \"contact\": \"+1-555-0789\",\n  \"address\": \"789 Retail Boulevard, NY 10002\",\n  \"bio\": \"A modern retail store offering quality products and excellent service\",\n  \"companyId\": \"{{company_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "stores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/{{store_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Store Name\",\n  \"email\": \"updated@store.com\",\n  \"contact\": \"+1-555-0321\",\n  \"address\": \"321 New Street, NY 10003\",\n  \"bio\": \"Updated store bio with new information\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/{{store_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/{{store_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Get By Company",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}/stores",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}",
+            "stores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"contact\": \"+1-555-0654\",\n  \"address\": \"654 Employee Street, NY 10004\",\n  \"bio\": \"A dedicated employee with excellent skills\",\n  \"companyId\": \"{{company_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users/{{user_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated User Name\",\n  \"email\": \"updated@user.com\",\n  \"contact\": \"+1-555-0987\",\n  \"address\": \"987 New Address, NY 10005\",\n  \"bio\": \"Updated user bio with new information\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users/{{user_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users/{{user_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Get By Company",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}/users",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}",
+            "users"
+          ]
+        }
+      }
+    }
+  ]
+}
