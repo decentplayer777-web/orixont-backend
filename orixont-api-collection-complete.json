@@ -26,13 +26,25 @@
       "key": "store_id",
       "value": "",
       "type": "string",
-      "description": "Store ID for store operations"
+      "description": "Store ID for planograms and store operations"
     },
     {
       "key": "user_id",
       "value": "",
       "type": "string",
       "description": "User ID for user operations"
+    },
+    {
+      "key": "planogram_id",
+      "value": "",
+      "type": "string",
+      "description": "Planogram ID for creating segments and planogram operations"
+    },
+    {
+      "key": "segment_id",
+      "value": "",
+      "type": "string",
+      "description": "Segment ID for segment operations"
     }
   ],
   "item": [
@@ -90,25 +102,17 @@
       }
     },
     {
-      "name": "Companies - Create",
+      "name": "Companies - Get Count",
       "request": {
-        "method": "POST",
+        "method": "GET",
         "header": [
           {
             "key": "Authorization",
             "value": "Bearer {{auth_token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
           }
         ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Sample Company\",\n  \"email\": \"company@example.com\",\n  \"location\": \"New York, USA\",\n  \"phoneNumber\": \"+1-555-0123\",\n  \"address\": \"123 Business Street, NY 10001\",\n  \"bio\": \"A leading technology company specializing in innovative solutions\"\n}"
-        },
         "url": {
-          "raw": "http://localhost:3000/api/companies",
+          "raw": "http://localhost:3000/api/companies/count",
           "protocol": "http",
           "host": [
             "localhost"
@@ -116,7 +120,8 @@
           "port": "3000",
           "path": [
             "api",
-            "companies"
+            "companies",
+            "count"
           ]
         }
       }
@@ -147,6 +152,38 @@
       }
     },
     {
+      "name": "Companies - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Company\",\n  \"client\": \"John Doe\",\n  \"email\": \"company@example.com\",\n  \"location\": \"New York\",\n  \"phone\": \"+1-555-0123\",\n  \"description\": \"A sample company\",\n  \"imageUrl\": \"http://example.com/image.png\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/companies",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies"
+          ]
+        }
+      }
+    },
+    {
       "name": "Companies - Update",
       "request": {
         "method": "PUT",
@@ -162,7 +199,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Updated Company Name\",\n  \"email\": \"updated@company.com\",\n  \"location\": \"Los Angeles, USA\",\n  \"phoneNumber\": \"+1-555-0456\",\n  \"address\": \"456 Corporate Avenue, LA 90210\",\n  \"bio\": \"Updated company bio with new information\"\n}"
+          "raw": "{\n  \"name\": \"Updated Company Name\",\n  \"client\": \"Jane Doe\",\n  \"email\": \"updated@example.com\",\n  \"location\": \"Los Angeles\",\n  \"phone\": \"+1-555-0456\",\n  \"description\": \"Updated description\",\n  \"imageUrl\": \"http://example.com/new-image.png\"\n}"
         },
         "url": {
           "raw": "http://localhost:3000/api/companies/{{company_id}}",
@@ -229,25 +266,17 @@
       }
     },
     {
-      "name": "Stores - Create",
+      "name": "Stores - Get Count",
       "request": {
-        "method": "POST",
+        "method": "GET",
         "header": [
           {
             "key": "Authorization",
             "value": "Bearer {{auth_token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
           }
         ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Sample Store\",\n  \"email\": \"store@example.com\",\n  \"contact\": \"+1-555-0789\",\n  \"address\": \"789 Retail Boulevard, NY 10002\",\n  \"bio\": \"A modern retail store offering quality products and excellent service\",\n  \"companyId\": \"{{company_id}}\"\n}"
-        },
         "url": {
-          "raw": "http://localhost:3000/api/stores",
+          "raw": "http://localhost:3000/api/stores/count",
           "protocol": "http",
           "host": [
             "localhost"
@@ -255,7 +284,8 @@
           "port": "3000",
           "path": [
             "api",
-            "stores"
+            "stores",
+            "count"
           ]
         }
       }
@@ -286,6 +316,38 @@
       }
     },
     {
+      "name": "Stores - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Store\",\n  \"email\": \"store@example.com\",\n  \"phone\": \"+1-555-0789\",\n  \"location\": \"New York\",\n  \"description\": \"A sample store\",\n  \"companyId\": \"{{company_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/stores",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores"
+          ]
+        }
+      }
+    },
+    {
       "name": "Stores - Update",
       "request": {
         "method": "PUT",
@@ -301,7 +363,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Updated Store Name\",\n  \"email\": \"updated@store.com\",\n  \"contact\": \"+1-555-0321\",\n  \"address\": \"321 New Street, NY 10003\",\n  \"bio\": \"Updated store bio with new information\"\n}"
+          "raw": "{\n  \"name\": \"Updated Store Name\",\n  \"email\": \"updated@store.com\",\n  \"phone\": \"+1-555-0321\",\n  \"location\": \"Los Angeles\",\n  \"description\": \"Updated store description\"\n}"
         },
         "url": {
           "raw": "http://localhost:3000/api/stores/{{store_id}}",
@@ -394,25 +456,17 @@
       }
     },
     {
-      "name": "Users - Create",
+      "name": "Users - Get Count",
       "request": {
-        "method": "POST",
+        "method": "GET",
         "header": [
           {
             "key": "Authorization",
             "value": "Bearer {{auth_token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
           }
         ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"contact\": \"+1-555-0654\",\n  \"address\": \"654 Employee Street, NY 10004\",\n  \"bio\": \"A dedicated employee with excellent skills\",\n  \"companyId\": \"{{company_id}}\"\n}"
-        },
         "url": {
-          "raw": "http://localhost:3000/api/users",
+          "raw": "http://localhost:3000/api/users/count",
           "protocol": "http",
           "host": [
             "localhost"
@@ -420,7 +474,8 @@
           "port": "3000",
           "path": [
             "api",
-            "users"
+            "users",
+            "count"
           ]
         }
       }
@@ -451,6 +506,38 @@
       }
     },
     {
+      "name": "Users - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"+1-555-0654\",\n  \"companyId\": \"{{company_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      }
+    },
+    {
       "name": "Users - Update",
       "request": {
         "method": "PUT",
@@ -466,7 +553,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Updated User Name\",\n  \"email\": \"updated@user.com\",\n  \"contact\": \"+1-555-0987\",\n  \"address\": \"987 New Address, NY 10005\",\n  \"bio\": \"Updated user bio with new information\"\n}"
+          "raw": "{\n  \"name\": \"Updated User Name\",\n  \"email\": \"updated@user.com\",\n  \"phone\": \"+1-555-0987\"\n}"
         },
         "url": {
           "raw": "http://localhost:3000/api/users/{{user_id}}",
@@ -530,6 +617,361 @@
             "companies",
             "{{company_id}}",
             "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/planograms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/planograms/{{planogram_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Planogram\",\n  \"numSegments\": 5,\n  \"storeId\": \"{{store_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/planograms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Planogram Name\",\n  \"numSegments\": 8\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/planograms/{{planogram_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/planograms/{{planogram_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get By Store",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/stores/{{store_id}}/planograms",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}",
+            "planograms"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get Count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/planograms/count",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "count"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/segments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/segments/{{segment_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments",
+            "{{segment_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"height\": 10.5,\n  \"length\": 20,\n  \"baseHeight\": 2,\n  \"depth\": 5,\n  \"planogramId\": \"{{planogram_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/segments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"height\": 12,\n  \"length\": 25,\n  \"baseHeight\": 3,\n  \"depth\": 6\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/segments/{{segment_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments",
+            "{{segment_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/segments/{{segment_id}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments",
+            "{{segment_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Get By Planogram",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/planograms/{{planogram_id}}/segments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}",
+            "segments"
           ]
         }
       }

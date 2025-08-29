@@ -30,6 +30,8 @@ const apiConstants = {
     companies: '/api/companies',
     stores: '/api/stores',
     users: '/api/users',
+    planogram: '/api/planograms',
+    segments: '/api/segments',
     health: '/health',
   },
 
@@ -39,6 +41,7 @@ const apiConstants = {
     byCompany: '/company/:companyId',
     stores: '/:id/stores',
     users: '/:id/users',
+    count: '/count',
   },
 
   methods: { post: 'POST', get: 'GET', put: 'PUT', delete: 'DELETE' },

@@ -57,6 +57,10 @@ const storeService = {
       where: { companyId },
     });
   },
+
+  async getCount() {
+    return prisma.store.count();
+  },
 };
 
 module.exports = storeService;

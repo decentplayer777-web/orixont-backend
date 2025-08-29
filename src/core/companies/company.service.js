@@ -48,6 +48,10 @@ const companyService = {
       });
     });
   },
+
+  async getCount() {
+    return prisma.company.count();
+  },
 };
 
 module.exports = companyService;

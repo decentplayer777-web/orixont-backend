@@ -1,0 +1,117 @@
+'use strict';
+
+const planogramService = require('../../core/planograms/planogram.service');
+const apiConstants = require('../../core/constants/api_constants');
+
+exports.create = async (req, res) => {
+  try {
+    const planogram = await planogramService.create(req.body);
+    res.status(apiConstants.status.created).json({
+      success: apiConstants.response.success,
+      data: planogram,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getAll = async (req, res) => {
+  try {
+    const planograms = await planogramService.getAll();
+    res.json({
+      success: apiConstants.response.success,
+      data: planograms,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getById = async (req, res) => {
+  try {
+    const planogram = await planogramService.getById(req.params.id);
+    if (!planogram) {
+      return res.status(apiConstants.status.notFound).json({
+        success: apiConstants.response.failure,
+        message: apiConstants.error.notFound,
+      });
+    }
+    res.json({
+      success: apiConstants.response.success,
+      data: planogram,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.update = async (req, res) => {
+  try {
+    await planogramService.update(req.params.id, req.body);
+    res.json({
+      success: apiConstants.response.success,
+      message: apiConstants.success.updated,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.remove = async (req, res) => {
+  try {
+    await planogramService.remove(req.params.id);
+    res.json({
+      success: apiConstants.response.success,
+      message: apiConstants.success.deleted,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getByCompany = async (req, res) => {
+  try {
+    const planograms = await planogramService.getByCompany(
+      req.params.companyId
+    );
+    res.json({
+      success: apiConstants.response.success,
+      data: planograms,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getCount = async (req, res) => {
+  try {
+    const count = await planogramService.getCount();
+    res.json({
+      success: apiConstants.response.success,
+      data: { totalPlanograms: count },
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};

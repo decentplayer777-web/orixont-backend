@@ -1,0 +1,980 @@
+{
+  "info": {
+    "name": "Orixont Backend API - Deployed",
+    "description": "Complete API collection for Orixont Backend deployed on AWS Elastic Beanstalk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "string",
+      "description": "JWT token after login"
+    },
+    {
+      "key": "company_id",
+      "value": "",
+      "type": "string",
+      "description": "Company ID for stores/users"
+    },
+    {
+      "key": "store_id",
+      "value": "",
+      "type": "string",
+      "description": "Store ID for operations"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string",
+      "description": "User ID for operations"
+    },
+    {
+      "key": "planogram_id",
+      "value": "",
+      "type": "string",
+      "description": "Planogram ID"
+    },
+    {
+      "key": "segment_id",
+      "value": "",
+      "type": "string",
+      "description": "Segment ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@orixont.com\",\n  \"password\": \"Admin@123456\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Get Count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/count",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies",
+            "count"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Company\",\n  \"client\": \"John Doe\",\n  \"email\": \"company@example.com\",\n  \"imageUrl\": \"http://example.com/image.png\",\n  \"contact\": \"+1-555-0123\",\n  \"bio\": \"A sample company\",\n  \"address\": \"New York\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Company Name\",\n  \"client\": \"Jane Doe\",\n  \"email\": \"updated@example.com\",\n  \"imageUrl\": \"http://example.com/new-image.png\",\n  \"contact\": \"+1-555-0456\",\n  \"bio\": \"Updated description\",\n  \"address\": \"Los Angeles\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Companies - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Get Count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/count",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores",
+            "count"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/{{store_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Store\",\n  \"email\": \"store@example.com\",\n  \"companyId\": \"{{company_id}}\",\n  \"contact\": \"+1-555-0789\",\n  \"bio\": \"A sample store\",\n  \"address\": \"New York\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Store Name\",\n  \"email\": \"updated@store.com\",\n  \"contact\": \"+1-555-0321\",\n  \"bio\": \"Updated store description\",\n  \"address\": \"Los Angeles\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/{{store_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/{{store_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stores - Get By Company",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}/stores",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}",
+            "stores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Get Count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users/count",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "count"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users/{{user_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"companyId\": \"{{company_id}}\",\n  \"contact\": \"+1-555-0654\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated User Name\",\n  \"email\": \"updated@user.com\",\n  \"contact\": \"+1-555-0987\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users/{{user_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/users/{{user_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "users",
+            "{{user_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Users - Get By Company",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/companies/{{company_id}}/users",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "companies",
+            "{{company_id}}",
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/planograms",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/planograms/{{planogram_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample Planogram\",\n  \"numSegments\": 5,\n  \"storeId\": \"{{store_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/planograms",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Planogram Name\",\n  \"numSegments\": 8\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/planograms/{{planogram_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/planograms/{{planogram_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get By Store",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/stores/{{store_id}}/planograms",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "stores",
+            "{{store_id}}",
+            "planograms"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Planograms - Get Count",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/planograms/count",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "count"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/segments",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/segments/{{segment_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments",
+            "{{segment_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"height\": 10.5,\n  \"length\": 20,\n  \"baseHeight\": 2,\n  \"depth\": 5,\n  \"planogramId\": \"{{planogram_id}}\"\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/segments",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"height\": 12,\n  \"length\": 25,\n  \"baseHeight\": 3,\n  \"depth\": 6\n}"
+        },
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/segments/{{segment_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments",
+            "{{segment_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/segments/{{segment_id}}",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "segments",
+            "{{segment_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Segments - Get By Planogram",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "url": {
+          "raw": "http://orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com/api/planograms/{{planogram_id}}/segments",
+          "protocol": "http",
+          "host": [
+            "orixontbackend-env.eba-xsdenfhv.us-west-2.elasticbeanstalk.com"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "planograms",
+            "{{planogram_id}}",
+            "segments"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -12,6 +12,7 @@ const {
 router.use(authenticateToken);
 router.use(requireCompanyAccess);
 
+router.get(apiConstants.routes.count, companyController.getCount);
 router.post(apiConstants.routes.root, companyController.create);
 router.get(apiConstants.routes.root, companyController.getAll);
 router.get(apiConstants.routes.byId, companyController.getById);

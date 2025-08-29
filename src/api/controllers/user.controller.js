@@ -98,3 +98,18 @@ exports.getByCompany = async (req, res) => {
     });
   }
 };
+
+exports.getCount = async (req, res) => {
+  try {
+    const count = await userService.getCount();
+    res.json({
+      success: apiConstants.response.success,
+      data: { totalUsers: count },
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};

@@ -78,6 +78,10 @@ const userService = {
       },
     });
   },
+
+  async getCount() {
+    return prisma.user.count();
+  },
 };
 
 module.exports = userService;

@@ -115,3 +115,18 @@ exports.getUsers = async (req, res) => {
     });
   }
 };
+
+exports.getCount = async (req, res) => {
+  try {
+    const count = await companyService.getCount();
+    res.json({
+      success: apiConstants.response.success,
+      data: { totalCompanies: count },
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};

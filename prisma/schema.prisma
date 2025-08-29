@@ -7,16 +7,18 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ----------------- COMPANY -----------------
 model Company {
-  id          String   @id @default(cuid())
-  name        String
-  email       String   @unique
-  location    String?
-  phoneNumber String?
-  address     String?
-  bio         String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id        String   @id @default(cuid())
+  name      String   // Company Name
+  client    String   // Client Name
+  location  String?
+  phone     String?  // Phone Number
+  email     String   @unique
+  description String? // Description
+  imageUrl  String?  // Image URL
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // Relations
   stores Store[]
@@ -25,35 +27,69 @@ model Company {
   @@map("companies")
 }
 
+// ----------------- STORE -----------------
 model Store {
   id        String   @id @default(cuid())
-  name      String
-  email     String   @unique
-  contact   String?
-  address   String?
-  bio       String?
+  name      String   // Store Name
+  location  String?
+  phone     String?  // Phone Number
+  email     String
+  description String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   companyId String
   company   Company @relation(fields: [companyId], references: [id])
 
+  // Relations
+  planograms Planogram[]
+
   @@map("stores")
 }
 
+// ----------------- USER -----------------
 model User {
   id        String   @id @default(cuid())
   name      String
+  phone     String?
   email     String   @unique
   password  String
-  contact   String?
-  address   String?
-  bio       String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  companyId String?
-  company   Company? @relation(fields: [companyId], references: [id])
+  companyId String?   // optional foreign key
+  company   Company?  @relation(fields: [companyId], references: [id]) // optional relation
 
   @@map("users")
+}
+
+// ----------------- PLANOGRAM -----------------
+model Planogram {
+  id        String    @id @default(cuid())
+  name      String    // Planogram Name
+  numSegments Int?    // Number of Segments (optional, can calculate from segments)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  storeId   String
+  store     Store     @relation(fields: [storeId], references: [id])
+
+  // Relations
+  segments Segment[]
+
+  @@map("planograms")
+}
+
+// ----------------- SEGMENT -----------------
+model Segment {
+  id          String    @id @default(cuid())
+  height      Float
+  length      Float
+  baseHeight  Float
+  depth       Float
+
+  planogramId String
+  planogram   Planogram @relation(fields: [planogramId], references: [id])
+
+  @@map("segments")
 }

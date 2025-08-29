@@ -31,15 +31,14 @@ const endpoints = [
       }
     }
   },
+
+  // ---------------- COMPANY ----------------
   {
     name: 'Companies - Get All',
     request: {
       method: 'GET',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/companies`,
@@ -51,28 +50,55 @@ const endpoints = [
     }
   },
   {
+    name: 'Companies - Get Count',
+    request: {
+      method: 'GET',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
+      ],
+      url: {
+        raw: `${baseUrl}/api/companies/count`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'companies', 'count']
+      }
+    }
+  },
+  {
+    name: 'Companies - Get By ID',
+    request: {
+      method: 'GET',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
+      ],
+      url: {
+        raw: `${baseUrl}/api/companies/{{company_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'companies', '{{company_id}}']
+      }
+    }
+  },
+  {
     name: 'Companies - Create',
     request: {
       method: 'POST',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        },
-        {
-          key: 'Content-Type',
-          value: 'application/json'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
       ],
       body: {
         mode: 'raw',
         raw: JSON.stringify({
           name: 'Sample Company',
+          client: 'John Doe',
           email: 'company@example.com',
-          location: 'New York, USA',
-          phoneNumber: '+1-555-0123',
-          address: '123 Business Street, NY 10001',
-          bio: 'A leading technology company specializing in innovative solutions'
+          location: 'New York',
+          phone: '+1-555-0123',
+          description: 'A sample company',
+          imageUrl: 'http://example.com/image.png'
         }, null, 2)
       },
       url: {
@@ -85,47 +111,23 @@ const endpoints = [
     }
   },
   {
-    name: 'Companies - Get By ID',
-    request: {
-      method: 'GET',
-      header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
-      ],
-      url: {
-        raw: `${baseUrl}/api/companies/{{company_id}}`,
-        protocol: 'http',
-        host: ['localhost'],
-        port: '3000',
-        path: ['api', 'companies', '{{company_id}}']
-      }
-    }
-  },
-  {
     name: 'Companies - Update',
     request: {
       method: 'PUT',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        },
-        {
-          key: 'Content-Type',
-          value: 'application/json'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
       ],
       body: {
         mode: 'raw',
         raw: JSON.stringify({
           name: 'Updated Company Name',
-          email: 'updated@company.com',
-          location: 'Los Angeles, USA',
-          phoneNumber: '+1-555-0456',
-          address: '456 Corporate Avenue, LA 90210',
-          bio: 'Updated company bio with new information'
+          client: 'Jane Doe',
+          email: 'updated@example.com',
+          location: 'Los Angeles',
+          phone: '+1-555-0456',
+          description: 'Updated description',
+          imageUrl: 'http://example.com/new-image.png'
         }, null, 2)
       },
       url: {
@@ -142,10 +144,7 @@ const endpoints = [
     request: {
       method: 'DELETE',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/companies/{{company_id}}`,
@@ -156,15 +155,14 @@ const endpoints = [
       }
     }
   },
+
+  // ---------------- STORE ----------------
   {
     name: 'Stores - Get All',
     request: {
       method: 'GET',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/stores`,
@@ -176,27 +174,51 @@ const endpoints = [
     }
   },
   {
+    name: 'Stores - Get Count',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/stores/count`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'stores', 'count']
+      }
+    }
+  },
+  {
+    name: 'Stores - Get By ID',
+    request: {
+      method: 'GET',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
+      ],
+      url: {
+        raw: `${baseUrl}/api/stores/{{store_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'stores', '{{store_id}}']
+      }
+    }
+  },
+  {
     name: 'Stores - Create',
     request: {
       method: 'POST',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        },
-        {
-          key: 'Content-Type',
-          value: 'application/json'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
       ],
       body: {
         mode: 'raw',
         raw: JSON.stringify({
           name: 'Sample Store',
           email: 'store@example.com',
-          contact: '+1-555-0789',
-          address: '789 Retail Boulevard, NY 10002',
-          bio: 'A modern retail store offering quality products and excellent service',
+          phone: '+1-555-0789',
+          location: 'New York',
+          description: 'A sample store',
           companyId: '{{company_id}}'
         }, null, 2)
       },
@@ -210,46 +232,21 @@ const endpoints = [
     }
   },
   {
-    name: 'Stores - Get By ID',
-    request: {
-      method: 'GET',
-      header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
-      ],
-      url: {
-        raw: `${baseUrl}/api/stores/{{store_id}}`,
-        protocol: 'http',
-        host: ['localhost'],
-        port: '3000',
-        path: ['api', 'stores', '{{store_id}}']
-      }
-    }
-  },
-  {
     name: 'Stores - Update',
     request: {
       method: 'PUT',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        },
-        {
-          key: 'Content-Type',
-          value: 'application/json'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
       ],
       body: {
         mode: 'raw',
         raw: JSON.stringify({
           name: 'Updated Store Name',
           email: 'updated@store.com',
-          contact: '+1-555-0321',
-          address: '321 New Street, NY 10003',
-          bio: 'Updated store bio with new information'
+          phone: '+1-555-0321',
+          location: 'Los Angeles',
+          description: 'Updated store description'
         }, null, 2)
       },
       url: {
@@ -266,10 +263,7 @@ const endpoints = [
     request: {
       method: 'DELETE',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/stores/{{store_id}}`,
@@ -285,10 +279,7 @@ const endpoints = [
     request: {
       method: 'GET',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/companies/{{company_id}}/stores`,
@@ -299,15 +290,14 @@ const endpoints = [
       }
     }
   },
+
+  // ---------------- USER ----------------
   {
     name: 'Users - Get All',
     request: {
       method: 'GET',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/users`,
@@ -319,18 +309,42 @@ const endpoints = [
     }
   },
   {
+    name: 'Users - Get Count',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/users/count`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'users', 'count']
+      }
+    }
+  },
+  {
+    name: 'Users - Get By ID',
+    request: {
+      method: 'GET',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
+      ],
+      url: {
+        raw: `${baseUrl}/api/users/{{user_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'users', '{{user_id}}']
+      }
+    }
+  },
+  {
     name: 'Users - Create',
     request: {
       method: 'POST',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        },
-        {
-          key: 'Content-Type',
-          value: 'application/json'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
       ],
       body: {
         mode: 'raw',
@@ -338,9 +352,7 @@ const endpoints = [
           name: 'John Doe',
           email: 'john@example.com',
           password: 'password123',
-          contact: '+1-555-0654',
-          address: '654 Employee Street, NY 10004',
-          bio: 'A dedicated employee with excellent skills',
+          phone: '+1-555-0654',
           companyId: '{{company_id}}'
         }, null, 2)
       },
@@ -354,46 +366,19 @@ const endpoints = [
     }
   },
   {
-    name: 'Users - Get By ID',
-    request: {
-      method: 'GET',
-      header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
-      ],
-      url: {
-        raw: `${baseUrl}/api/users/{{user_id}}`,
-        protocol: 'http',
-        host: ['localhost'],
-        port: '3000',
-        path: ['api', 'users', '{{user_id}}']
-      }
-    }
-  },
-  {
     name: 'Users - Update',
     request: {
       method: 'PUT',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        },
-        {
-          key: 'Content-Type',
-          value: 'application/json'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
       ],
       body: {
         mode: 'raw',
         raw: JSON.stringify({
           name: 'Updated User Name',
           email: 'updated@user.com',
-          contact: '+1-555-0987',
-          address: '987 New Address, NY 10005',
-          bio: 'Updated user bio with new information'
+          phone: '+1-555-0987'
         }, null, 2)
       },
       url: {
@@ -410,10 +395,7 @@ const endpoints = [
     request: {
       method: 'DELETE',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/users/{{user_id}}`,
@@ -429,10 +411,7 @@ const endpoints = [
     request: {
       method: 'GET',
       header: [
-        {
-          key: 'Authorization',
-          value: 'Bearer {{auth_token}}'
-        }
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
       ],
       url: {
         raw: `${baseUrl}/api/companies/{{company_id}}/users`,
@@ -442,7 +421,240 @@ const endpoints = [
         path: ['api', 'companies', '{{company_id}}', 'users']
       }
     }
+  },
+
+  // ---------------- PLANOGRAM ----------------
+  {
+    name: 'Planograms - Get All',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/planograms`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms']
+      }
+    }
+  },
+  {
+    name: 'Planograms - Get By ID',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/planograms/{{planogram_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms', '{{planogram_id}}']
+      }
+    }
+  },
+  {
+    name: 'Planograms - Create',
+    request: {
+      method: 'POST',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
+      ],
+      body: {
+        mode: 'raw',
+        raw: JSON.stringify({
+          name: 'Sample Planogram',
+          numSegments: 5,
+          storeId: '{{store_id}}'
+        }, null, 2)
+      },
+      url: {
+        raw: `${baseUrl}/api/planograms`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms']
+      }
+    }
+  },
+  {
+    name: 'Planograms - Update',
+    request: {
+      method: 'PUT',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
+      ],
+      body: {
+        mode: 'raw',
+        raw: JSON.stringify({
+          name: 'Updated Planogram Name',
+          numSegments: 8
+        }, null, 2)
+      },
+      url: {
+        raw: `${baseUrl}/api/planograms/{{planogram_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms', '{{planogram_id}}']
+      }
+    }
+  },
+  {
+    name: 'Planograms - Delete',
+    request: {
+      method: 'DELETE',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/planograms/{{planogram_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms', '{{planogram_id}}']
+      }
+    }
+  },
+  {
+    name: 'Planograms - Get By Store',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/stores/{{store_id}}/planograms`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'stores', '{{store_id}}', 'planograms']
+      }
+    }
+  },
+    {
+    name: 'Planograms - Get Count',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/planograms/count`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms', 'count']
+      }
+    }
+  },
+
+  // ---------------- SEGMENT ----------------
+  {
+    name: 'Segments - Get All',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/segments`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'segments']
+      }
+    }
+  },
+  {
+    name: 'Segments - Get By ID',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/segments/{{segment_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'segments', '{{segment_id}}']
+      }
+    }
+  },
+  {
+    name: 'Segments - Create',
+    request: {
+      method: 'POST',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
+      ],
+      body: {
+        mode: 'raw',
+        raw: JSON.stringify({
+          height: 10.5,
+          length: 20.0,
+          baseHeight: 2.0,
+          depth: 5.0,
+          planogramId: '{{planogram_id}}'
+        }, null, 2)
+      },
+      url: {
+        raw: `${baseUrl}/api/segments`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'segments']
+      }
+    }
+  },
+  {
+    name: 'Segments - Update',
+    request: {
+      method: 'PUT',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
+      ],
+      body: {
+        mode: 'raw',
+        raw: JSON.stringify({
+          height: 12.0,
+          length: 25.0,
+          baseHeight: 3.0,
+          depth: 6.0
+        }, null, 2)
+      },
+      url: {
+        raw: `${baseUrl}/api/segments/{{segment_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'segments', '{{segment_id}}']
+      }
+    }
+  },
+  {
+    name: 'Segments - Delete',
+    request: {
+      method: 'DELETE',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/segments/{{segment_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'segments', '{{segment_id}}']
+      }
+    }
+  },
+  {
+    name: 'Segments - Get By Planogram',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/planograms/{{planogram_id}}/segments`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms', '{{planogram_id}}', 'segments']
+      }
+    }
   }
+
 ];
 
 // Create Postman collection structure
@@ -474,13 +686,25 @@ const collection = {
       key: 'store_id',
       value: '',
       type: 'string',
-      description: 'Store ID for store operations'
+      description: 'Store ID for planograms and store operations'
     },
     {
       key: 'user_id',
       value: '',
       type: 'string',
       description: 'User ID for user operations'
+    },
+    {
+      key: 'planogram_id',
+      value: '',
+      type: 'string',
+      description: 'Planogram ID for creating segments and planogram operations'
+    },
+    {
+      key: 'segment_id',
+      value: '',
+      type: 'string',
+      description: 'Segment ID for segment operations'
     }
   ],
   item: endpoints.map(endpoint => ({
@@ -498,13 +722,22 @@ console.log('📋 Import this file into Postman');
 console.log('\n🔑 Variables to set:');
 console.log('   - auth_token: Your JWT token after login');
 console.log('   - company_id: Company ID for creating stores/users');
-console.log('   - store_id: Store ID for store operations');
+console.log('   - store_id: Store ID for planogram creation and store operations');
 console.log('   - user_id: User ID for user operations');
+console.log('   - planogram_id: Planogram ID for creating segments and planogram operations');
+console.log('   - segment_id: Segment ID for segment operations');
+
 console.log('\n📝 Complete Schema Fields:');
-console.log('   Companies: name, email, location, phoneNumber, address, bio');
-console.log('   Stores: name, email, contact, address, bio, companyId');
-console.log('   Users: name, email, password, contact, address, bio, companyId');
+console.log('   Companies: name, client, email, location, phone, description, imageUrl');
+console.log('   Stores: name, email, phone, location, description, companyId');
+console.log('   Users: name, email, password, phone, companyId');
+console.log('   Planograms: name, numSegments, storeId');
+console.log('   Segments: height, length, baseHeight, depth, planogramId');
+
 console.log('\n📝 Usage:');
 console.log('   1. Run login API first to get auth_token');
 console.log('   2. Create a company to get company_id');
-console.log('   3. Use these IDs in other API calls');
+console.log('   3. Create a store under the company to get store_id');
+console.log('   4. Create a planogram under the store to get planogram_id');
+console.log('   5. Create segments under the planogram to get segment_id');
+console.log('   6. Use these IDs in other API calls accordingly');
