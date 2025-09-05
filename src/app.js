@@ -4,6 +4,7 @@ const express = require('express');
 const app = express();
 const apiConstants = require('./core/constants/api_constants');
 const authConstants = require('./core/constants/auth_constants');
+const path = require('path');
 
 app.use(express.json());
 
@@ -23,5 +24,6 @@ app.use(apiConstants.basePaths.segments, segmentRoutes);
 app.get(apiConstants.basePaths.health, (req, res) =>
   res.status(apiConstants.status.ok).send(apiConstants.success.ok)
 );
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 module.exports = app;

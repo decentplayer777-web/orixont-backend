@@ -8,6 +8,11 @@ const apiConstants = {
     serverError: 500,
   },
 
+  imageUploader: {
+    tag: 'image',
+    path: 'uploads',
+  },
+
   success: {
     created: 'Resource created successfully',
     updated: 'Updated successfully',

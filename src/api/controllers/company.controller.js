@@ -4,21 +4,34 @@ const companyService = require('../../core/companies/company.service');
 const apiConstants = require('../../core/constants/api_constants');
 const storeService = require('../../core/stores/store.service');
 const userService = require('../../core/users/user.service');
+const upload = require('../../utils/imageUploader');
 
-exports.create = async (req, res) => {
-  try {
-    const company = await companyService.create(req.body);
-    res.status(apiConstants.status.created).json({
-      success: apiConstants.response.success,
-      data: company,
-    });
-  } catch (error) {
-    res.status(apiConstants.status.serverError).json({
-      success: apiConstants.response.failure,
-      error: error.message,
-    });
-  }
-};
+exports.create = [
+  upload.single(apiConstants.imageUploader.tag),
+  async (req, res) => {
+    try {
+      let imageUrl = null;
+      if (req.file) {
+        imageUrl = `${req.protocol}://${req.get('host')}/${apiConstants.imageUploader.uploadPath}/${req.file.filename}`;
+      }
+
+      const company = await companyService.create({
+        ...req.body,
+        imageUrl,
+      });
+
+      res.status(apiConstants.status.created).json({
+        success: apiConstants.response.success,
+        data: company,
+      });
+    } catch (error) {
+      res.status(apiConstants.status.serverError).json({
+        success: apiConstants.response.failure,
+        error: error.message,
+      });
+    }
+  },
+];
 
 exports.getAll = async (req, res) => {
   try {
