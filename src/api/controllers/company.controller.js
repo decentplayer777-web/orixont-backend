@@ -12,7 +12,7 @@ exports.create = [
     try {
       let imageUrl = null;
       if (req.file) {
-        imageUrl = `${req.protocol}://${req.get('host')}/${apiConstants.imageUploader.uploadPath}/${req.file.filename}`;
+        imageUrl = `${req.protocol}://${req.get('host')}/${apiConstants.imageUploader.path}/${req.file.filename}`;
       }
 
       const company = await companyService.create({
