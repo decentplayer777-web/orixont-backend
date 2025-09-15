@@ -69,20 +69,46 @@ exports.getById = async (req, res) => {
   }
 };
 
-exports.update = async (req, res) => {
-  try {
-    await companyService.update(req.params.id, req.body);
-    res.json({
-      success: apiConstants.response.success,
-      message: apiConstants.success.updated,
-    });
-  } catch (error) {
-    res.status(apiConstants.status.serverError).json({
-      success: apiConstants.response.failure,
-      error: error.message,
-    });
-  }
-};
+exports.update = [
+  upload.single(apiConstants.imageUploader.tag),
+  async (req, res) => {
+    try {
+      const companyId = req.params.id;
+      const updateData = { ...req.body };
+
+      const hasNewImage = !!req.file;
+      const shouldRemoveImage = req.body.removeImage === 'true';
+      const shouldPreserveImage = !!req.body.preserveImageUrl;
+
+      if (hasNewImage) {
+        updateData.imageUrl = `${req.protocol}://${req.get('host')}/${apiConstants.imageUploader.path}/${req.file.filename}`;
+      } else if (shouldRemoveImage) {
+        updateData.imageUrl = null;
+      } else if (shouldPreserveImage) {
+        const existing = await companyService.getById(companyId);
+        updateData.imageUrl = existing?.imageUrl || null;
+      } else {
+        delete updateData.imageUrl;
+      }
+
+      delete updateData.removeImage;
+      delete updateData.preserveImageUrl;
+
+      const updatedCompany = await companyService.update(companyId, updateData);
+
+      res.json({
+        success: apiConstants.response.success,
+        message: apiConstants.success.updated,
+        data: updatedCompany,
+      });
+    } catch (error) {
+      res.status(apiConstants.status.serverError).json({
+        success: apiConstants.response.failure,
+        error: error.message,
+      });
+    }
+  },
+];
 
 exports.remove = async (req, res) => {
   try {
