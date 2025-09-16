@@ -10,7 +10,8 @@ const planogramService = {
   async getAll() {
     return prisma.planogram.findMany({
       include: {
-        company: true,
+        store: true,
+        segments: true,
       },
     });
   },
@@ -19,7 +20,8 @@ const planogramService = {
     return prisma.planogram.findUnique({
       where: { id },
       include: {
-        company: true,
+        store: true,
+        segments: true,
       },
     });
   },
