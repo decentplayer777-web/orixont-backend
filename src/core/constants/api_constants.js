@@ -37,6 +37,7 @@ const apiConstants = {
     users: '/api/users',
     planogram: '/api/planograms',
     segments: '/api/segments',
+    products: '/api/products',
     health: '/health',
   },
 
@@ -47,6 +48,8 @@ const apiConstants = {
     stores: '/:id/stores',
     users: '/:id/users',
     count: '/count',
+    bySegment: '/by-segment/:segmentId',
+    byPlanogram: '/by-planogram/:planogramId',
   },
 
   methods: { post: 'POST', get: 'GET', put: 'PUT', delete: 'DELETE' },

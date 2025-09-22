@@ -22,10 +22,27 @@ model Company {
   updatedAt DateTime @updatedAt
 
   // Relations
-  stores Store[]
   users  User[]
+  stores Store[]
 
   @@map("companies")
+}
+
+// ----------------- USER -----------------
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  email     String   @unique
+  password  String
+  isActive    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companyId String?   // optional foreign key
+  company   Company?  @relation(fields: [companyId], references: [id]) // optional relation
+
+  @@map("users")
 }
 
 // ----------------- STORE -----------------
@@ -49,23 +66,6 @@ model Store {
   @@map("stores")
 }
 
-// ----------------- USER -----------------
-model User {
-  id        String   @id @default(cuid())
-  name      String
-  phone     String?
-  email     String   @unique
-  password  String
-  isActive    Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  companyId String?   // optional foreign key
-  company   Company?  @relation(fields: [companyId], references: [id]) // optional relation
-
-  @@map("users")
-}
-
 // ----------------- PLANOGRAM -----------------
 model Planogram {
   id        String    @id @default(cuid())
@@ -79,6 +79,7 @@ model Planogram {
 
   // Relations
   segments Segment[]
+  products  Product[]
 
   @@map("planograms")
 }
@@ -90,9 +91,36 @@ model Segment {
   length      Float
   baseHeight  Float
   depth       Float
+  imageUrl  String?  // Image URL
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   planogramId String
   planogram   Planogram @relation(fields: [planogramId], references: [id])
 
+  // Relations
+  products    Product[]
+
   @@map("segments")
 }
+
+// ----------------- PRODUCT -----------------
+model Product {
+  id          String   @id @default(cuid())
+  barCode     String
+  shelf       Int
+  position    Int
+  noOfFacings Int
+
+  planogramId String
+  planogram   Planogram @relation(fields: [planogramId], references: [id])
+
+  segmentId   String
+  segment     Segment   @relation(fields: [segmentId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("products")
+}
+

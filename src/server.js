@@ -1,5 +1,5 @@
 const app = require('./app');
-const port = process.env.PORT || 4000;
+const port = process.env.PORT || 3000;
 const prisma = require('./lib/prisma');
 const logger = require('./utils/logger');
 

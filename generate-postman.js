@@ -653,6 +653,155 @@ const endpoints = [
         path: ['api', 'planograms', '{{planogram_id}}', 'segments']
       }
     }
+  },
+
+    // ---------------- PRODUCT ----------------
+  {
+    name: 'Products - Get All',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/products`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'products']
+      }
+    }
+  },
+  {
+    name: 'Products - Get By ID',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/products/{{product_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'products', '{{product_id}}']
+      }
+    }
+  },
+  {
+    name: 'Products - Create',
+    request: {
+      method: 'POST',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
+      ],
+      body: {
+        mode: 'raw',
+        raw: JSON.stringify({
+          name: 'Sample Product',
+          sku: 'PROD-001',
+          price: 9.99,
+          width: 2.0,
+          height: 5.0,
+          depth: 1.5,
+          imageUrl: 'http://example.com/product.png',
+          segmentId: '{{segment_id}}'
+        }, null, 2)
+      },
+      url: {
+        raw: `${baseUrl}/api/products`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'products']
+      }
+    }
+  },
+  {
+    name: 'Products - Update',
+    request: {
+      method: 'PUT',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' },
+        { key: 'Content-Type', value: 'application/json' }
+      ],
+      body: {
+        mode: 'raw',
+        raw: JSON.stringify({
+          name: 'Updated Product',
+          sku: 'PROD-001-UPDATED',
+          price: 12.99,
+          width: 2.5,
+          height: 5.5,
+          depth: 1.8,
+          imageUrl: 'http://example.com/product-updated.png'
+        }, null, 2)
+      },
+      url: {
+        raw: `${baseUrl}/api/products/{{product_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'products', '{{product_id}}']
+      }
+    }
+  },
+  {
+    name: 'Products - Delete',
+    request: {
+      method: 'DELETE',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/products/{{product_id}}`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'products', '{{product_id}}']
+      }
+    }
+  },
+  {
+    name: 'Products - Get By Segment',
+    request: {
+      method: 'GET',
+      header: [{ key: 'Authorization', value: 'Bearer {{auth_token}}' }],
+      url: {
+        raw: `${baseUrl}/api/segments/{{segment_id}}/products`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'segments', '{{segment_id}}', 'products']
+      }
+    }
+  },
+    {
+    name: 'Products - Get Count',
+    request: {
+      method: 'GET',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
+      ],
+      url: {
+        raw: `${baseUrl}/api/products/count`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'products', 'count']
+      }
+    }
+  },
+  {
+    name: 'Products - Get By Planogram',
+    request: {
+      method: 'GET',
+      header: [
+        { key: 'Authorization', value: 'Bearer {{auth_token}}' }
+      ],
+      url: {
+        raw: `${baseUrl}/api/planograms/{{planogram_id}}/products`,
+        protocol: 'http',
+        host: ['localhost'],
+        port: '3000',
+        path: ['api', 'planograms', '{{planogram_id}}', 'products']
+      }
+    }
   }
 
 ];
@@ -705,6 +854,12 @@ const collection = {
       value: '',
       type: 'string',
       description: 'Segment ID for segment operations'
+    },
+    {
+      key: 'product_id',
+      value: '',
+      type: 'string',
+      description: 'Product ID for product operations'
     }
   ],
   item: endpoints.map(endpoint => ({
@@ -726,6 +881,7 @@ console.log('   - store_id: Store ID for planogram creation and store operations
 console.log('   - user_id: User ID for user operations');
 console.log('   - planogram_id: Planogram ID for creating segments and planogram operations');
 console.log('   - segment_id: Segment ID for segment operations');
+console.log('   - product_id: Product ID for product operations');
 
 console.log('\n📝 Complete Schema Fields:');
 console.log('   Companies: name, client, email, location, phone, description, imageUrl');
@@ -733,6 +889,7 @@ console.log('   Stores: name, email, phone, location, description, companyId');
 console.log('   Users: name, email, password, phone, companyId');
 console.log('   Planograms: name, numSegments, storeId');
 console.log('   Segments: height, length, baseHeight, depth, planogramId');
+console.log('   Products: name, sku, price, width, height, depth, imageUrl, segmentId');
 
 console.log('\n📝 Usage:');
 console.log('   1. Run login API first to get auth_token');
