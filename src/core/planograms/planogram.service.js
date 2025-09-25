@@ -26,6 +26,17 @@ const planogramService = {
     });
   },
 
+  async getByUser(userId) {
+    return prisma.planogram.findMany({
+      where: { createdById: userId },
+      include: {
+        store: true,
+        segments: true,
+        products: true,
+      },
+    });
+  },
+
   async update(id, data) {
     return prisma.planogram.update({
       where: { id },

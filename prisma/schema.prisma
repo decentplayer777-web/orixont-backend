@@ -42,6 +42,9 @@ model User {
   companyId String?   // optional foreign key
   company   Company?  @relation(fields: [companyId], references: [id]) // optional relation
 
+  // Relations
+  planograms Planogram[]
+
   @@map("users")
 }
 
@@ -76,6 +79,9 @@ model Planogram {
 
   storeId   String
   store     Store     @relation(fields: [storeId], references: [id])
+
+  createdById String?
+  createdBy   User?     @relation(fields: [createdById], references: [id])
 
   // Relations
   segments Segment[]

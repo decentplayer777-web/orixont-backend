@@ -18,5 +18,6 @@ router.get(apiConstants.routes.root, planogramController.getAll);
 router.get(apiConstants.routes.byId, planogramController.getById);
 router.put(apiConstants.routes.byId, planogramController.update);
 router.delete(apiConstants.routes.byId, planogramController.remove);
+router.get(apiConstants.routes.byUser, planogramController.getByUser);
 
 module.exports = router;

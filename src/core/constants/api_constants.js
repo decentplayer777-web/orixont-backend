@@ -13,6 +13,13 @@ const apiConstants = {
     path: 'uploads',
   },
 
+  segmentParser: {
+    height: 'height',
+    length: 'length',
+    baseHeight: 'baseHeight',
+    depth: 'depth',
+  },
+
   success: {
     created: 'Resource created successfully',
     updated: 'Updated successfully',
@@ -44,6 +51,7 @@ const apiConstants = {
   routes: {
     root: '/',
     byId: '/:id',
+    byUser: '/user/:userId',
     byCompany: '/company/:companyId',
     stores: '/:id/stores',
     users: '/:id/users',

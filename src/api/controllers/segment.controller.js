@@ -3,6 +3,22 @@ const segmentService = require('../../core/segment/segment.service');
 const apiConstants = require('../../core/constants/api_constants');
 const upload = require('../../utils/imageUploader');
 
+const parseNumericFields = body => {
+  const fields = [
+    apiConstants.segmentParser.height,
+    apiConstants.segmentParser.length,
+    apiConstants.segmentParser.baseHeight,
+    apiConstants.segmentParser.depth,
+  ];
+  const parsed = { ...body };
+  fields.forEach(f => {
+    if (parsed[f] !== undefined) {
+      parsed[f] = parseFloat(parsed[f]);
+    }
+  });
+  return parsed;
+};
+
 exports.create = [
   upload.single(apiConstants.imageUploader.tag),
   async (req, res) => {
@@ -12,8 +28,9 @@ exports.create = [
         imageUrl = `${req.protocol}://${req.get('host')}/${apiConstants.imageUploader.path}/${req.file.filename}`;
       }
 
+      const data = parseNumericFields(req.body);
       const segment = await segmentService.create({
-        ...req.body,
+        ...data,
         imageUrl,
       });
 
@@ -71,7 +88,7 @@ exports.update = [
   async (req, res) => {
     try {
       const segmentId = req.params.id;
-      const updateData = { ...req.body };
+      const updateData = parseNumericFields(req.body);
 
       const hasNewImage = !!req.file;
       const shouldRemoveImage = req.body.removeImage === 'true';

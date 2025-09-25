@@ -5,7 +5,11 @@ const apiConstants = require('../../core/constants/api_constants');
 
 exports.create = async (req, res) => {
   try {
-    const planogram = await planogramService.create(req.body);
+    const userId = req.user.userId;
+    const planogram = await planogramService.create({
+      ...req.body,
+      createdById: userId,
+    });
     res.status(apiConstants.status.created).json({
       success: apiConstants.response.success,
       data: planogram,
@@ -45,6 +49,21 @@ exports.getById = async (req, res) => {
     res.json({
       success: apiConstants.response.success,
       data: planogram,
+    });
+  } catch (error) {
+    res.status(apiConstants.status.serverError).json({
+      success: apiConstants.response.failure,
+      error: error.message,
+    });
+  }
+};
+
+exports.getByUser = async (req, res) => {
+  try {
+    const planograms = await planogramService.getByUser(req.params.userId);
+    res.json({
+      success: apiConstants.response.success,
+      data: planograms,
     });
   } catch (error) {
     res.status(apiConstants.status.serverError).json({
