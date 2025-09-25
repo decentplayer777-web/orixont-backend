@@ -2,6 +2,7 @@
 
 const planogramService = require('../../core/planograms/planogram.service');
 const apiConstants = require('../../core/constants/api_constants');
+const upload = require('../../utils/imageUploader');
 
 exports.create = async (req, res) => {
   try {
@@ -134,3 +135,41 @@ exports.getCount = async (req, res) => {
     });
   }
 };
+
+exports.fullUpdate = [
+  upload.array(apiConstants.imageUploader.tag2, 20),
+  async (req, res) => {
+    try {
+      const planogramId = req.params.id;
+
+      const planogram = JSON.parse(req.body.planogram || '{}');
+      const segments = JSON.parse(req.body.segments || '[]');
+      const products = JSON.parse(req.body.products || '[]');
+
+      if (req.files && req.files.length > 0) {
+        req.files.forEach((file, idx) => {
+          if (segments[idx]) {
+            segments[idx].imageUrl =
+              `${req.protocol}://${req.get('host')}/${apiConstants.imageUploader.path}/${file.filename}`;
+          }
+        });
+      }
+
+      const updated = await planogramService.fullUpdate(planogramId, {
+        planogram,
+        segments,
+        products,
+      });
+
+      res.json({
+        success: apiConstants.response.success,
+        data: updated,
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: apiConstants.response.failure,
+        error: error.message,
+      });
+    }
+  },
+];

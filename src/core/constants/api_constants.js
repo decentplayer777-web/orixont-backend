@@ -11,6 +11,7 @@ const apiConstants = {
   imageUploader: {
     tag: 'image',
     path: 'uploads',
+    tag2: 'segmentImages',
   },
 
   segmentParser: {
@@ -58,6 +59,7 @@ const apiConstants = {
     count: '/count',
     bySegment: '/by-segment/:segmentId',
     byPlanogram: '/by-planogram/:planogramId',
+    fullUpdate: '/:id/full-update',
   },
 
   methods: { post: 'POST', get: 'GET', put: 'PUT', delete: 'DELETE' },

@@ -59,6 +59,58 @@ const planogramService = {
   async getCount() {
     return prisma.planogram.count();
   },
+
+  async fullUpdate(planogramId, { planogram, segments, products }) {
+    return prisma.$transaction(async tx => {
+      // 1️⃣ Update planogram itself
+      const updatedPlanogram = await tx.planogram.update({
+        where: { id: planogramId },
+        data: planogram,
+      });
+
+      // 2️⃣ Update segments (only imageUrl)
+      if (segments && segments.length > 0) {
+        for (const seg of segments) {
+          await tx.segment.update({
+            where: { id: seg.id },
+            data: { imageUrl: seg.imageUrl },
+          });
+        }
+      }
+
+      // 3️⃣ Update / Create products
+      if (products && products.length > 0) {
+        for (const product of products) {
+          if (product.id) {
+            await tx.product.update({
+              where: { id: product.id },
+              data: {
+                barCode: product.barCode,
+                shelf: product.shelf,
+                position: product.position,
+                noOfFacings: product.noOfFacings,
+                planogramId,
+                segmentId: product.segmentId,
+              },
+            });
+          } else {
+            await tx.product.create({
+              data: {
+                barCode: product.barCode,
+                shelf: product.shelf,
+                position: product.position,
+                noOfFacings: product.noOfFacings,
+                planogramId,
+                segmentId: product.segmentId,
+              },
+            });
+          }
+        }
+      }
+
+      return updatedPlanogram;
+    });
+  },
 };
 
 module.exports = planogramService;
