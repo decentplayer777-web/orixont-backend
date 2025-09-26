@@ -115,7 +115,7 @@ model Product {
   id          String   @id @default(cuid())
   barCode     String
   shelf       Int
-  position    Int
+  position    String
   noOfFacings Int
 
   planogramId String

@@ -160,7 +160,6 @@ exports.fullUpdate = [
         segments,
         products,
       });
-
       res.json({
         success: apiConstants.response.success,
         data: updated,
