@@ -45,8 +45,26 @@ const planogramService = {
   },
 
   async remove(id) {
-    return prisma.planogram.delete({
-      where: { id },
+    return prisma.$transaction(async tx => {
+      await tx.product.deleteMany({
+        where: {
+          segment: {
+            planogramId: id,
+          },
+        },
+      });
+
+      await tx.product.deleteMany({
+        where: { planogramId: id },
+      });
+
+      await tx.segment.deleteMany({
+        where: { planogramId: id },
+      });
+
+      return tx.planogram.delete({
+        where: { id },
+      });
     });
   },
 
@@ -62,13 +80,11 @@ const planogramService = {
 
   async fullUpdate(planogramId, { planogram, segments, products }) {
     return prisma.$transaction(async tx => {
-      // 1️⃣ Update planogram itself
       const updatedPlanogram = await tx.planogram.update({
         where: { id: planogramId },
         data: planogram,
       });
 
-      // 2️⃣ Update segments (only imageUrl)
       if (segments && segments.length > 0) {
         for (const seg of segments) {
           await tx.segment.update({
@@ -78,7 +94,6 @@ const planogramService = {
         }
       }
 
-      // 3️⃣ Update / Create products
       if (products && products.length > 0) {
         for (const product of products) {
           if (product.id) {
