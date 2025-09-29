@@ -4,7 +4,22 @@ const prisma = require('../../lib/prisma');
 
 const planogramService = {
   async create(data) {
-    return prisma.planogram.create({ data });
+    let createdByName = null;
+
+    if (data.createdById) {
+      const user = await prisma.user.findUnique({
+        where: { id: data.createdById },
+        select: { name: true },
+      });
+      createdByName = user?.name || null;
+    }
+
+    return prisma.planogram.create({
+      data: {
+        ...data,
+        createdByName,
+      },
+    });
   },
 
   async getAll() {
