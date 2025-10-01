@@ -5,12 +5,17 @@ const authConstants = {
     secret:
       process.env.JWT_SECRET ||
       'your-super-secret-jwt-key-change-in-production',
-    expiresIn: '24h',
+    expiresIn: '30d',
     refreshExpiresIn: '7d',
   },
 
   bcrypt: {
     saltRounds: 12,
+  },
+
+  header: {
+    key: 'authorization',
+    value: 'Bearer',
   },
 
   messages: {
@@ -36,6 +41,7 @@ const authConstants = {
     root: '/api/auth',
     login: '/login',
     verify: '/verify',
+    isTokenValid: '/check-token',
   },
 };
 

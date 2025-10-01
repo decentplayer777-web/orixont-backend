@@ -1,5 +1,6 @@
 'use strict';
 
+const jwt = require('jsonwebtoken');
 const authService = require('../../core/auth/auth_service');
 const apiConstants = require('../../core/constants/api_constants');
 const authConstants = require('../../core/constants/auth_constants');
@@ -47,6 +48,44 @@ exports.verifyToken = async (req, res) => {
     res.status(authConstants.status.serverError).json({
       success: apiConstants.response.failure,
       message: error.message,
+    });
+  }
+};
+
+exports.isTokenValid = async (req, res) => {
+  try {
+    const authHeader = req.headers[authConstants.header.key];
+    let token = null;
+
+    if (authHeader && authHeader.startsWith(authConstants.header.value)) {
+      token = authHeader.split(' ')[1];
+    }
+
+    if (!token) {
+      return res.status(authConstants.status.badRequest).json({
+        success: false,
+        message: authConstants.messages.tokenRequired,
+        isValid: false,
+      });
+    }
+
+    try {
+      jwt.verify(token, authConstants.jwt.secret);
+      return res.status(authConstants.status.ok).json({
+        success: true,
+        isValid: true,
+      });
+    } catch {
+      return res.status(authConstants.status.ok).json({
+        success: true,
+        isValid: false,
+      });
+    }
+  } catch (error) {
+    res.status(authConstants.status.serverError).json({
+      success: false,
+      message: error.message,
+      isValid: false,
     });
   }
 };

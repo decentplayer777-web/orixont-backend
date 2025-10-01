@@ -12,5 +12,6 @@ router.get(
   authenticateToken,
   authController.verifyToken
 );
+router.get(authConstants.routes.isTokenValid, authController.isTokenValid);
 
 module.exports = router;
