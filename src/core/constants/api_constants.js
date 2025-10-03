@@ -19,6 +19,7 @@ const apiConstants = {
     length: 'length',
     baseHeight: 'baseHeight',
     depth: 'depth',
+    noOfShelves: 'noOfShelves',
   },
 
   success: {

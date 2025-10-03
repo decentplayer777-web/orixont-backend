@@ -98,6 +98,7 @@ model Segment {
   length      Float
   baseHeight  Float
   depth       Float
+  noOfShelves Float
   imageUrl  String?  // Image URL
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -9,6 +9,7 @@ const parseNumericFields = body => {
     apiConstants.segmentParser.length,
     apiConstants.segmentParser.baseHeight,
     apiConstants.segmentParser.depth,
+    apiConstants.segmentParser.noOfShelves,
   ];
   const parsed = { ...body };
   fields.forEach(f => {
