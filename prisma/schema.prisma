@@ -10,7 +10,7 @@ datasource db {
 // ----------------- COMPANY -----------------
 model Company {
   id        String   @id @default(cuid())
-  name      String   // Company Name
+  name      String   @unique   // Company Name
   client    String   // Client Name
   location  String?
   phone     String?  // Phone Number
@@ -51,7 +51,7 @@ model User {
 // ----------------- STORE -----------------
 model Store {
   id        String   @id @default(cuid())
-  name      String   // Store Name
+  name      String   @unique   // Store Name
   location  String?
   phone     String?  // Phone Number
   email     String
@@ -131,4 +131,3 @@ model Product {
 
   @@map("products")
 }
-
