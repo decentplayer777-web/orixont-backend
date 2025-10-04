@@ -1,13 +1,10 @@
 const prisma = require('../../lib/prisma');
-const bcrypt = require('bcryptjs');
 
 const userService = {
   async create(data) {
     if (data.email !== 'admin@orixont.com' && !data.companyId) {
       throw new Error('companyId is required for non-admin users');
     }
-
-    const hashedPassword = await bcrypt.hash(data.password, 12);
 
     if (data.companyId) {
       const company = await prisma.company.findUnique({
@@ -21,7 +18,6 @@ const userService = {
     return prisma.user.create({
       data: {
         ...data,
-        password: hashedPassword,
       },
       include: {
         company: true,
@@ -44,10 +40,6 @@ const userService = {
   },
 
   async update(id, data) {
-    if (data.password) {
-      data.password = await bcrypt.hash(data.password, 12);
-    }
-
     if (data.companyId) {
       const company = await prisma.company.findUnique({
         where: { id: data.companyId },

@@ -27,6 +27,7 @@ const authConstants = {
     userNotFound: 'User not found',
     emailPasswordRequired: 'Email and password are required',
     tokenValid: 'Token is valid',
+    userInactive: 'Failed to Login, User account is inactive',
   },
 
   status: {

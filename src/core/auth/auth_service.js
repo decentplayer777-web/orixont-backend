@@ -1,6 +1,5 @@
 'use strict';
 
-// const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const prisma = require('../../lib/prisma');
 const authConstants = require('../constants/auth_constants');
@@ -21,10 +20,9 @@ const authService = {
       throw new Error(authConstants.messages.loginFailed);
     }
 
-    // const isValidPassword = await bcrypt.compare(password, user.password);
-    // if (!isValidPassword) {
-    //   throw new Error(authConstants.messages.loginFailed);
-    // }
+    if (!user.isActive) {
+      throw new Error(authConstants.messages.userInactive);
+    }
 
     if (password !== user.password) {
       throw new Error(authConstants.messages.loginFailed);
@@ -81,7 +79,6 @@ const authService = {
       data: {
         name: adminConstants.credentials.name,
         email: adminConstants.credentials.email,
-        // password: await bcrypt.hash(adminConstants.credentials.password, 12),
         password: adminConstants.credentials.password,
       },
     });
