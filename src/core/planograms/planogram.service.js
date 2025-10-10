@@ -4,52 +4,59 @@ const prisma = require('../../lib/prisma');
 
 const planogramService = {
   async create(data) {
-    let createdByName = null;
-
-    if (data.createdById) {
-      const user = await prisma.user.findUnique({
-        where: { id: data.createdById },
-        select: { name: true },
-      });
-      createdByName = user?.name || null;
-    }
-
     return prisma.planogram.create({
-      data: {
-        ...data,
-        createdByName,
-      },
+      data,
     });
   },
 
   async getAll() {
-    return prisma.planogram.findMany({
+    const planograms = await prisma.planogram.findMany({
       include: {
         store: true,
         segments: true,
+        createdBy: { select: { name: true } },
       },
     });
+
+    return planograms.map(p => ({
+      ...p,
+      createdByName: p.createdBy?.name || null,
+    }));
   },
 
   async getById(id) {
-    return prisma.planogram.findUnique({
+    const planogram = await prisma.planogram.findUnique({
       where: { id },
       include: {
         store: true,
         segments: true,
+        createdBy: { select: { name: true } },
       },
     });
+
+    return planogram
+      ? {
+          ...planogram,
+          createdByName: planogram.createdBy?.name || null,
+        }
+      : null;
   },
 
   async getByUser(userId) {
-    return prisma.planogram.findMany({
+    const planograms = await prisma.planogram.findMany({
       where: { createdById: userId },
       include: {
         store: true,
         segments: true,
         products: true,
+        createdBy: { select: { name: true } },
       },
     });
+
+    return planograms.map(p => ({
+      ...p,
+      createdByName: p.createdBy?.name || null,
+    }));
   },
 
   async update(id, data) {
@@ -84,9 +91,19 @@ const planogramService = {
   },
 
   async getByCompany(companyId) {
-    return prisma.planogram.findMany({
+    const planograms = await prisma.planogram.findMany({
       where: { companyId },
+      include: {
+        store: true,
+        segments: true,
+        createdBy: { select: { name: true } },
+      },
     });
+
+    return planograms.map(p => ({
+      ...p,
+      createdByName: p.createdBy?.name || null,
+    }));
   },
 
   async getCount() {

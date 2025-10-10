@@ -82,7 +82,6 @@ model Planogram {
 
   createdById String?
   createdBy   User?     @relation(fields: [createdById], references: [id])
-  createdByName String?
 
   // Relations
   segments Segment[]
