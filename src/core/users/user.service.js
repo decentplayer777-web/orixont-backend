@@ -27,6 +27,7 @@ const userService = {
 
   async getAll() {
     return prisma.user.findMany({
+      where: { isDeleted: false },
       include: {
         company: true,
       },
@@ -57,14 +58,35 @@ const userService = {
   },
 
   async remove(id) {
-    return prisma.user.delete({
+    const user = await prisma.user.findUnique({
       where: { id },
+      include: { planograms: true },
     });
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    const hasPlanograms = user.planograms && user.planograms.length > 0;
+
+    if (hasPlanograms) {
+      return prisma.user.update({
+        where: { id },
+        data: { isDeleted: true },
+      });
+    } else {
+      return prisma.user.delete({
+        where: { id },
+      });
+    }
   },
 
   async getByCompany(companyId) {
     return prisma.user.findMany({
-      where: { companyId },
+      where: {
+        companyId,
+        isDeleted: false,
+      },
       include: {
         company: true,
       },
