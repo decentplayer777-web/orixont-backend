@@ -11,7 +11,9 @@ const companyService = {
     return prisma.company.findMany({
       include: {
         stores: true,
-        users: true,
+        users: {
+          where: { isDeleted: false },
+        },
       },
     });
   },
@@ -21,7 +23,9 @@ const companyService = {
       where: { id },
       include: {
         stores: true,
-        users: true,
+        users: {
+          where: { isDeleted: false },
+        },
       },
     });
   },

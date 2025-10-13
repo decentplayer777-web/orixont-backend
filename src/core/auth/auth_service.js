@@ -20,6 +20,10 @@ const authService = {
       throw new Error(authConstants.messages.loginFailed);
     }
 
+    if (user.isDeleted) {
+      throw new Error(authConstants.messages.userNotFound);
+    }
+
     if (!user.isActive) {
       throw new Error(authConstants.messages.userInactive);
     }

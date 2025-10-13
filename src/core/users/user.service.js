@@ -94,7 +94,11 @@ const userService = {
   },
 
   async getCount() {
-    return prisma.user.count();
+    return prisma.user.count({
+      where: {
+        isDeleted: false,
+      },
+    });
   },
 };
 
