@@ -7,12 +7,10 @@ async function startServer() {
     await prisma.$connect();
     logger.info('✅ Database connected successfully');
 
-    if (process.env.NODE_ENV !== 'production') {
-      const port = process.env.PORT || 3000;
-      app.listen(port, () => {
-        logger.info(`🚀 Server running locally on port ${port}`);
-      });
-    }
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => {
+      logger.info(`🚀 Server running on port ${port}`);
+    });
   } catch (error) {
     logger.error('❌ Failed to start server:', error);
     process.exit(1);
